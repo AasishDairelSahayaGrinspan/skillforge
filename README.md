@@ -2,7 +2,7 @@
 
 Discover, inspect, and install **46 portable `SKILL.md` skills** across **8 coding agents** — with exact CLI install commands, runtime tool mappings, per-agent install paths, and a one-click **Give to AI Agent** install prompt.
 
-**Live Site:** https://aasishdairelsahayagrinspan.github.io/skill-market-place/
+**Live Site:** https://aasishdairelsahayagrinspan.github.io/skillforge/
 
 ## Supported Coding Agents
 - **Claude Code** (`claude-code`)

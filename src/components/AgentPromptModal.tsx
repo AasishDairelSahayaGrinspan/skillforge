@@ -42,7 +42,7 @@ export function AgentPromptModal({
   }, [open, onClose]);
 
   const siteUrl = useMemo(() => {
-    if (typeof window === 'undefined') return 'https://aasishdairelsahayagrinspan.github.io/skill-market-place';
+    if (typeof window === 'undefined') return 'https://aasishdairelsahayagrinspan.github.io/skillforge';
     const path = window.location.pathname.replace(/\/$/, '');
     return `${window.location.origin}${path}`;
   }, []);
