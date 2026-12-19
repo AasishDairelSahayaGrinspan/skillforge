@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Check, Copy, Link2, Terminal, X } from 'lucide-react';
+import { Check, Copy, Terminal, X } from 'lucide-react';
 import type { AgentId, AgentPlatform, SkillItem } from '../types/marketplace';
 import type { ThemeMode } from './icons';
 
@@ -27,7 +27,6 @@ export function AgentPromptModal({
     initialAgentId ?? 'auto',
   );
   const [copiedPrompt, setCopiedPrompt] = useState(false);
-  const [copiedLink, setCopiedLink] = useState(false);
 
   useEffect(() => {
     if (!open) return;
@@ -118,16 +117,6 @@ export function AgentPromptModal({
     }
   };
 
-  const handleCopyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(siteUrl);
-      setCopiedLink(true);
-      window.setTimeout(() => setCopiedLink(false), 2000);
-    } catch {
-      // Fallback ignored
-    }
-  };
-
   return (
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
@@ -183,34 +172,6 @@ export function AgentPromptModal({
 
         {/* Body */}
         <div className="p-5 sm:p-6 overflow-y-auto space-y-5">
-          {/* Site Link Row */}
-          <div
-            className={`flex items-center justify-between gap-3 px-3.5 py-2.5 border font-mono text-xs ${
-              isLight
-                ? 'bg-white/60 border-[#262625]/25'
-                : 'bg-[#141413] border-[#262625]'
-            }`}
-          >
-            <div className="flex items-center gap-2 min-w-0">
-              <Link2 className="w-3.5 h-3.5 shrink-0 opacity-70" />
-              <span className="truncate">{siteUrl}</span>
-            </div>
-            <button
-              type="button"
-              onClick={handleCopyLink}
-              className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] uppercase tracking-[0.08em] border transition-colors cursor-pointer ${
-                copiedLink
-                  ? 'bg-[#6236f4] text-white border-[#6236f4]'
-                  : isLight
-                    ? 'border-[#262625]/30 hover:bg-[#0b0b0b] hover:text-[#e7e6d9]'
-                    : 'border-[#3a3a37] hover:bg-[#e7e6d9] hover:text-[#0b0b0b]'
-              }`}
-            >
-              {copiedLink ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-              <span>{copiedLink ? 'Copied' : 'Copy link'}</span>
-            </button>
-          </div>
-
           {/* Controls: Scope + Target Agent */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
