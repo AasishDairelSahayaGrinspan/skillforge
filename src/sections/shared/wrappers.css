@@ -1,0 +1,117 @@
+/*
+ * Host-side glue for the captured Lambda sections.
+ * - isolation: isolate keeps negative z-index layers above each section's own background
+ * - the :where() blocks restore the browser defaults Tailwind's preflight strips,
+ *   with zero specificity so every section's own rules still win.
+ */
+.announcement-and-navigation-root,
+.supercomputers-for-training-root,
+.built-for-ai-ready-for-root,
+.supercomputers-that-scale-root,
+.secure-by-design-root,
+.the-engines-of-root,
+.join-the-race-to-root,
+.footer-root {
+  isolation: isolate;
+  position: relative;
+  scroll-margin-top: 104px;
+}
+
+.supercomputers-for-training-root,
+.built-for-ai-ready-for-root,
+.supercomputers-that-scale-root,
+.secure-by-design-root,
+.the-engines-of-root,
+.join-the-race-to-root,
+.footer-root {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.announcement-and-navigation-root {
+  z-index: 40;
+  height: 101px;
+}
+
+.footer-root {
+  z-index: 20;
+}
+
+:where(
+    .announcement-and-navigation-root,
+    .supercomputers-for-training-root,
+    .built-for-ai-ready-for-root,
+    .supercomputers-that-scale-root,
+    .secure-by-design-root,
+    .the-engines-of-root,
+    .join-the-race-to-root,
+    .footer-root
+  )
+  :where(ol, ul) {
+  list-style: revert;
+  margin: revert;
+  padding: revert;
+}
+
+:where(
+    .announcement-and-navigation-root,
+    .supercomputers-for-training-root,
+    .built-for-ai-ready-for-root,
+    .supercomputers-that-scale-root,
+    .secure-by-design-root,
+    .the-engines-of-root,
+    .join-the-race-to-root,
+    .footer-root
+  )
+  :where(h1, h2, h3, h4, h5, h6) {
+  font-size: revert;
+  font-weight: revert;
+  margin: revert;
+  font-family: inherit;
+}
+
+:where(
+    .announcement-and-navigation-root,
+    .supercomputers-for-training-root,
+    .built-for-ai-ready-for-root,
+    .supercomputers-that-scale-root,
+    .secure-by-design-root,
+    .the-engines-of-root,
+    .join-the-race-to-root,
+    .footer-root
+  )
+  :where(p, dl, dd, figure, blockquote) {
+  margin: revert;
+}
+
+:where(
+    .announcement-and-navigation-root,
+    .supercomputers-for-training-root,
+    .built-for-ai-ready-for-root,
+    .supercomputers-that-scale-root,
+    .secure-by-design-root,
+    .the-engines-of-root,
+    .join-the-race-to-root,
+    .footer-root
+  )
+  :where(code, pre, kbd, samp) {
+  font-family: inherit;
+}
+
+/* Tailwind preflight makes images/svg display:block and max-width:100%; the
+   captured sections were built without it, so put the originals back. */
+:where(
+    .announcement-and-navigation-root,
+    .supercomputers-for-training-root,
+    .built-for-ai-ready-for-root,
+    .supercomputers-that-scale-root,
+    .secure-by-design-root,
+    .the-engines-of-root,
+    .join-the-race-to-root,
+    .footer-root
+  )
+  :where(img, svg, video, canvas) {
+  display: revert;
+  max-width: revert;
+  height: revert;
+}
